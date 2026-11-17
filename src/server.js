@@ -1,0 +1,22 @@
+import express from 'express'
+import dns from "node:dns";
+
+import dotenv from 'dotenv'
+import connectDB from './configs/db.js';
+import uploadRoute  from './routes/upload.route.js'
+import categoryRoute from './routes/category.route.js'
+dotenv.config()
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
+
+
+const app = express()
+app.use(express.json())
+connectDB()
+
+app.use('/api/uploads',uploadRoute)
+app.use('/api/categories',categoryRoute)
+
+const port = process.env.PORT
+app.listen(port,()=>{
+    console.log(`server http://localhost:${port} running `)
+})
