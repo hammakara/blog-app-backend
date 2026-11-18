@@ -16,6 +16,11 @@ const postSchema = new mongoose.Schema({
     },
     image:{
         type:String
+    },
+    create_by:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"users",
+        required:true
     }
 },{timestamps})
 const Post = mongoose.model("posts",postSchema)

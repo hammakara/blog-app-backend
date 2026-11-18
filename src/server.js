@@ -5,6 +5,7 @@ import dotenv from 'dotenv'
 import connectDB from './configs/db.js';
 import uploadRoute  from './routes/upload.route.js'
 import categoryRoute from './routes/category.route.js'
+import authRoute from './routes/auth.route.js'
 dotenv.config()
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
@@ -15,6 +16,7 @@ connectDB()
 
 app.use('/api/uploads',uploadRoute)
 app.use('/api/categories',categoryRoute)
+app.use('/api/auth',authRoute)
 
 const port = process.env.PORT
 app.listen(port,()=>{
