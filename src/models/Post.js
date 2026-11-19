@@ -22,6 +22,6 @@ const postSchema = new mongoose.Schema({
         ref:"users",
         required:true
     }
-},{timestamps})
+},{timestamps:true})
 const Post = mongoose.model("posts",postSchema)
 export default Post
